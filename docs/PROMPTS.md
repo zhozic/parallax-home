@@ -41,7 +41,7 @@ node --env-file=C:/Users/zhozi/.gemini/api.env layer_pipeline.mjs inspect-alpha 
 
 ## S3 산경 리빌 (도심→치유의 전환 직후)
 
-- **s3_scene (opaque):** Full-frame 16:9 serene Korean ink-wash landscape, multiple layered blue-green mineral-pigment mountain ridges fading into drifting morning mist bands, a tiny cluster of ochre hanok roof tiles just emerging from mist in the lower third, keep the upper 55% sky calm and luminous for tall clean typography, subtle rice-paper grain, teal celadon and soft jade palette.
+- **s3_scene (opaque):** Full-frame 16:9 serene Korean ink-wash landscape of lush summer green mountains, layered ridges covered in dense foliage fading into drifting morning mist bands, no buildings anywhere, keep the upper 55% sky calm and luminous for tall clean typography, subtle rice-paper grain, deep jade and celadon palette.
 - **s3_mid (transparent, ref s3_scene):** Matching the exact atmospheric haze and palette of the reference image: a grounded Korean pine cluster with layered flat needle canopies resting believably off the bottom edge in the lower-right quarter of the 16:9 frame, its top silhouette strictly below the lower 40% height so the upper sightline stays completely empty and transparent, realistic scale against the misty ridges, soft contact shadow, no white rim light, RGBA PNG.
 - **s3_near (transparent, ref s3_scene):** Matching the exact light direction of the reference image: close-up foreground overhanging Korean pine branch with a few hanging dried gourd leaves anchored strictly along the top-left corner bleeding completely off those edges, leaving the remaining 75% completely empty and transparent, crisp natural silhouette, dark ambient shadows, no white rim light, RGBA PNG.
 

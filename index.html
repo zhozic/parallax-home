@@ -53,12 +53,13 @@ img{display:block;max-width:100%}
   font-size:clamp(3.2rem,min(11vw,18dvh),10rem);letter-spacing:.06em;
   color:var(--hanji);text-shadow:0 .06em .35em rgba(10,16,20,.55)}
 #coverTitle .sub{margin-top:1.4rem;font-size:clamp(.95rem,1.3vw,1.2rem);color:#d8d2c2}
-#gateCta{position:absolute;right:12%;bottom:16%;z-index:8;pointer-events:auto;cursor:pointer;
-  border:1px solid rgba(224,164,92,.55);background:rgba(20,14,8,.25);color:var(--hanji);
-  border-radius:.7rem;padding:.85rem 1.2rem;font:500 1rem "Noto Sans KR";
-  opacity:0;transition:opacity .4s ease}
+#gateCta{position:absolute;right:50%;bottom:12%;transform:translateX(50%);z-index:8;
+  pointer-events:auto;cursor:pointer;
+  border:1px solid rgba(224,164,92,.65);background:rgba(20,14,8,.45);color:var(--hanji);
+  border-radius:999px;padding:.95rem 1.7rem;font:500 1.05rem "Noto Sans KR";
+  opacity:0;transition:opacity .5s ease}
 #gateCta.lit{opacity:1}
-#gateCta:hover{background:rgba(224,164,92,.28)}
+#gateCta:hover{background:rgba(224,164,92,.3)}
 
 /* door wipe */
 #doors{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex}
@@ -173,7 +174,6 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
         <circle cx="1480" cy="132" r="10" fill="#ffd98f" opacity=".85"/>
       </svg>
     </div>
-    <button id="gateCta">문 열기</button>
   </section>
 
   <!-- S2 문앞 -->
@@ -199,9 +199,9 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
         <ellipse cx="800" cy="620" rx="420" ry="150" fill="#ffdf9e" opacity=".12"/>
       </svg>
     </div>
+    <button id="gateCta">한의원으로 입장하려면 클릭하세요</button>
     <div class="copy">
       <h2>문이 열리면,<br>다른 속도의 시간</h2>
-      <p>현판 아래로 손전등 같은 저녁빛이 번집니다. 문을 밀고 안으로 들어가 보세요.</p>
     </div>
   </section>
 
@@ -213,11 +213,12 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
           <stop offset="0" stop-color="#dfe6dd"/><stop offset=".5" stop-color="#a9c0b4"/><stop offset="1" stop-color="#7fa99b"/>
         </linearGradient></defs>
         <rect width="1600" height="900" fill="url(#mtG)"/>
-        <path d="M-20 560 C 260 420, 520 470, 760 400 C 1020 330, 1300 430, 1620 380 V920 H-20 Z" fill="#6d9488" opacity=".8"/>
-        <path d="M-20 680 C 300 540, 620 620, 900 540 C 1180 470, 1420 570, 1620 520 V920 H-20 Z" fill="#4d7a6d" opacity=".9"/>
-        <path d="M560 780 l40 -70 40 70 z M640 792 l34 -56 34 56 z" fill="#2f4a41"/>
-        <rect x="590" y="740" width="60" height="40" fill="#37544a"/>
-        <ellipse cx="800" cy="700" rx="900" ry="90" fill="#e8efe6" opacity=".5"/>
+        <path d="M-20 560 C 260 420, 520 470, 760 400 C 1020 330, 1300 430, 1620 380 V920 H-20 Z" fill="#5d8a74" opacity=".85"/>
+        <path d="M-20 680 C 300 540, 620 620, 900 540 C 1180 470, 1420 570, 1620 520 V920 H-20 Z" fill="#3f6b52" opacity=".92"/>
+        <g fill="#2f5a41"><ellipse cx="300" cy="640" rx="90" ry="52"/><ellipse cx="430" cy="668" rx="70" ry="42"/>
+          <ellipse cx="900" cy="610" rx="100" ry="55"/><ellipse cx="1050" cy="650" rx="76" ry="44"/>
+          <ellipse cx="1350" cy="626" rx="92" ry="50"/></g>
+        <ellipse cx="700" cy="700" rx="860" ry="70" fill="#e8efe6" opacity=".4"/>
       </svg>
     </div>
     <div class="plane" data-speed="0.18">
@@ -235,7 +236,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     </div>
     <div class="copy">
       <h2>산이 먼저<br>인사하는 곳</h2>
-      <p>안개가 걷히면 기와 끝이 모습을 드러냅니다. 여기서부터 시계 바늘이 느려집니다.</p>
+      <p>녹음 깊은 곳, 저 산허리에 문 하나 숨어 있습니다. 천천히 가까이 가 볼까요.</p>
     </div>
   </section>
 
@@ -420,6 +421,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   const coverTitle = document.getElementById("coverTitle");
   const gateCta = document.getElementById("gateCta");
   const hubHint = document.getElementById("hubHint");
+  const hubWorld = document.getElementById("hubWorld");
   const params = new URLSearchParams(location.search);
   const reduced = params.has("reducedMotion") ||
     matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -450,19 +452,25 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       s.el.style.visibility = inS ? "visible" : "hidden";
       if (!inS) continue;
       const t = clamp((p - s.a) / (s.b - s.a), 0, 1);
+      // S3 끝 줌인: 카메라로 산을 더듬어 들어감 → S4 도착 세들이 연속
+      const zoom = s.el.id === "s3" ? 1 + smooth(0.35, 1, t) * 0.30 : 1;
       s.el.querySelectorAll(".plane").forEach(pl => {
         const sp = parseFloat(pl.dataset.speed || 0);
         const pp = parseFloat(pl.dataset.pointer || 0);
         const y = -t * sp * 100;
         const px = pp * pointerX * 14, py = pp * pointerY * 9;
-        pl.style.transform = `translate3d(${px}px, ${y + py}px, 0)`;
+        pl.style.transform = `translate3d(${px}px, ${y + py}px, 0) scale(${zoom})`;
       });
+      if (s.el.id === "s4") {
+        const settle = 0.84 + smooth(0, 0.5, t) * 0.16;
+        hubWorld.style.transform = `translateX(calc(-50% + ${hubPan}px)) scale(${settle})`;
+      }
       if (s.el.id === "s1") {
         const fade = 1 - smooth(0.45, 0.95, t);
         coverTitle.style.opacity = fade;
         coverTitle.style.transform = `translate3d(0, ${-t * 26}vh, 0) scale(${1 - t * 0.12})`;
-        gateCta.classList.toggle("lit", t > 0.25);
       }
+      if (s.el.id === "s2") gateCta.classList.toggle("lit", t > 0.18);
       if (s.el.id === "s4") hubHint.style.opacity = t > 0.7 ? 0 : 1;
     }
     // door wipe: close over late S2, open over early S3, swap hidden behind closed doors
@@ -489,10 +497,9 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   }
 
   // portal: gate click -> travel into the mountains
-  gateCta.addEventListener("click", () => scrollToP(0.36));
+  gateCta.addEventListener("click", () => scrollToP(0.455));
 
   // hub drag-pan (narrow view only)
-  const hubWorld = document.getElementById("hubWorld");
   let dragging = null;
   hubWorld.addEventListener("pointerdown", e => {
     if (panMax <= 0) return;

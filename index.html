@@ -58,11 +58,14 @@ img{display:block;max-width:100%}
 
 /* cover */
 #coverTitle{position:absolute;left:0;right:0;top:24%;text-align:center;z-index:6;will-change:transform,opacity;
-  background:radial-gradient(60% 130% at 50% 50%,rgba(8,12,10,.62),rgba(8,12,10,0) 72%)}
+  background:radial-gradient(75% 155% at 50% 50%,rgba(8,12,10,.78),rgba(8,12,10,.46) 58%,rgba(8,12,10,0) 80%)}
 #coverTitle h1{font-family:"Noto Serif KR",serif;font-weight:700;
   font-size:clamp(3.2rem,min(11vw,18dvh),10rem);letter-spacing:.06em;
   color:var(--hanji);text-shadow:0 .06em .35em rgba(10,16,20,.55)}
-#coverTitle .sub{margin-top:1.4rem;font-size:clamp(.95rem,1.3vw,1.2rem);color:#e8e2d2;
+#coverTitle .sub{margin-top:1.4rem;font-size:clamp(1.12rem,1.9vw,1.55rem);color:#e8e2d2;
+  display:inline-block;padding:.55em 1.6em;border-radius:.5em;
+  background:radial-gradient(115% 165% at 50% 50%,rgba(8,12,10,.66),rgba(8,12,10,.52) 72%,rgba(8,12,10,.2) 100%);
+  box-shadow:0 0 2.4em 1.8em rgba(8,12,10,.42);
   text-shadow:0 .06em .3em rgba(10,16,20,.6)}
 #s1-gate-layer{z-index:7;pointer-events:none}
 #gateCta{position:absolute;right:50%;bottom:12%;transform:translateX(50%);z-index:8;
@@ -90,8 +93,8 @@ img{display:block;max-width:100%}
 #hubSvg .room .body{fill:rgba(224,164,92,.07);stroke:rgba(242,232,213,.34);stroke-width:2;
   stroke-dasharray:7 7;transition:fill .25s ease,stroke .25s ease}
 #hubSvg .room:hover .body,#hubSvg .room:focus .body{fill:rgba(224,164,92,.2);stroke:var(--hanji)}
-#hubSvg .room text{fill:var(--hanji);font:500 22px "Noto Sans KR";opacity:.9;pointer-events:none;
-  paint-order:stroke;stroke:rgba(10,14,10,.55);stroke-width:4px}
+#hubSvg .room text{fill:var(--hanji);font:500 30px "Noto Sans KR";opacity:.95;pointer-events:none;
+  paint-order:stroke;stroke:rgba(10,14,10,.6);stroke-width:5px}
 #hubSvg .pulse{opacity:0;transform-origin:center;transform-box:fill-box}
 #hubSvg .room:hover .pulse{opacity:.85;animation:ring 1.6s ease-out infinite}
 @keyframes ring{0%{transform:scale(.4);opacity:.85}100%{transform:scale(1.5);opacity:0}}
@@ -113,6 +116,13 @@ img{display:block;max-width:100%}
   transition:opacity .5s ease;text-shadow:0 .05em .25em rgba(8,12,10,.6)}
 #hubCta.lit{opacity:1}
 #hubCta:hover{background:rgba(196,138,64,.92);color:#171009}
+#hubIndex{position:absolute;right:5%;top:30%;z-index:13;display:flex;flex-direction:column;gap:.45rem;pointer-events:auto}
+#hubIndex button{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;text-align:left;cursor:pointer;
+  color:#f7efdd;border:1px solid rgba(224,164,92,.38);background:rgba(10,7,4,.84);border-radius:.65rem;padding:.5rem .95rem;
+  transition:border-color .25s ease,background .25s ease}
+#hubIndex button:hover{border-color:var(--hanji);background:rgba(196,138,64,.3)}
+#hubIndex b{font:600 .98rem "Noto Sans KR";color:#f7efdd}
+#hubIndex span{font:400 .78rem "Noto Sans KR";color:#ddd2bc}
 
 /* mobile quick bar */
 #quickbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
@@ -139,6 +149,7 @@ img{display:block;max-width:100%}
   #hubWorld{top:34vh;bottom:auto;height:79.87vw}
   #hubWorld>img{object-fit:cover;object-position:50% 100%}
   #hubCta{right:auto;left:50%;top:auto;bottom:17vh;transform:translateX(-50%)}
+  #hubIndex{display:none}
   .copy{left:4vw;max-width:88vw;padding:1rem 1.15rem 1.2rem}
   .copy.center{left:50%;top:auto;bottom:70px;max-width:76vw}
   #coverTitle{top:20%}
@@ -174,8 +185,8 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       <img src="assets/layers/s1-scene-3840.webp" alt="저녁 도시 골목">
     </div>
     <div id="coverTitle">
-      <h1>사암한의원</h1>
-      <p class="sub">골목 끝, 한지 등 켜진 문 하나</p>
+      <h1>사암한의원으로<br>가는 길</h1>
+      <p class="sub">일상에 쫓겨서 내 몸 돌볼 시간과 장소가 없다.<br>몸은 더이상 웃지 않는다. 고통과 피로만 호소할뿐.</p>
     </div>
     <div class="plane" id="s1-gate-layer" data-speed="0.38">
       <img src="assets/layers/s1-gate-3840.webp" alt="">
@@ -195,7 +206,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     </div>
     <button id="gateCta">한의원으로 입장하려면 클릭하세요</button>
     <div class="copy">
-      <h2>문이 열리면,<br>다른 속도의 시간</h2>
+      <h2>한의원은 어때?</h2>
     </div>
   </section>
 
@@ -211,7 +222,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       <img src="assets/layers/s3-near-3840.webp" alt="">
     </div>
     <div class="copy">
-      <h2>산이 먼저<br>인사하는 곳</h2>
+      <h2>몸은 자연에서<br>자연스럽게 회복한다</h2>
       <p>녹음 깊은 곳, 저 산허리에 문 하나 숨어 있습니다. 천천히 가까이 가 볼까요.</p>
     </div>
   </section>
@@ -227,26 +238,26 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
         <g class="room" data-dialog="dlg-jinmaek" tabindex="0" role="button" aria-label="진맥">
           <rect class="body" x="835" y="450" width="260" height="190" rx="18"/>
           <circle class="pulse" cx="965" cy="545" r="40" fill="none" stroke="#ffd98f" stroke-width="4"/>
-          <text x="965" y="666" text-anchor="middle">진맥</text>
+          <text x="965" y="616" text-anchor="middle">진맥</text>
         </g>
         <g class="room" data-dialog="dlg-chimgu" tabindex="0" role="button" aria-label="침구">
           <rect class="body" x="230" y="420" width="310" height="210" rx="18"/>
-          <text x="385" y="656" text-anchor="middle">침구</text>
+          <text x="385" y="600" text-anchor="middle">침구</text>
         </g>
         <g class="room" data-dialog="dlg-uiseo" tabindex="0" role="button" aria-label="의서">
           <rect class="body" x="568" y="440" width="222" height="200" rx="18"/>
-          <text x="679" y="666" text-anchor="middle">의서</text>
+          <text x="679" y="606" text-anchor="middle">의서</text>
         </g>
         <g class="room" data-dialog="dlg-tangyak" tabindex="0" role="button" aria-label="탕약">
           <rect class="body" x="300" y="668" width="500" height="132" rx="18"/>
           <g class="steam" stroke="#e9e4d8" stroke-width="5" fill="none" stroke-linecap="round">
             <path d="M470 664 c 6 -14, -6 -22, 4 -34"/><path d="M510 664 c 6 -14, -6 -22, 4 -34"/><path d="M550 664 c 6 -14, -6 -22, 4 -34"/>
           </g>
-          <text x="550" y="826" text-anchor="middle">탕약</text>
+          <text x="550" y="772" text-anchor="middle">탕약</text>
         </g>
         <g class="room" data-dialog="dlg-yangsaeng" tabindex="0" role="button" aria-label="양생">
           <rect class="body" x="860" y="675" width="470" height="140" rx="18"/>
-          <text x="1095" y="841" text-anchor="middle">양생</text>
+          <text x="1095" y="786" text-anchor="middle">양생</text>
         </g>
       </svg>
     </div>
@@ -254,10 +265,18 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       <img src="assets/layers/s4-near-3840.webp" alt="">
     </div>
     <div class="copy" style="top:8%;left:8%;max-width:34ch">
-      <h2>지붕을 걷어낸 집,<br>다섯 개의 자리</h2>
+      <h2>어서오세요</h2>
+      <p>당신의 몸의 이야기를 직접 듣고 이해하고<br>편하게 해주는, 사암한의원이예요</p>
     </div>
     <div id="hubHint">공간을 눌러 내용을 살펴보세요</div>
-    <button id="hubCta">저녁 인사를 만나러 가기</button>
+    <button id="hubCta">다 나은것 같아요~</button>
+    <div id="hubIndex" aria-label="방문 안내 인덱스">
+      <button data-dialog="dlg-jinmaek"><b>진맥</b><span>사상체질 · 맥진 · 복진</span></button>
+      <button data-dialog="dlg-tangyak"><b>탕약</b><span>한약 이야기</span></button>
+      <button data-dialog="dlg-chimgu"><b>침구</b><span>경락 · 침술 · 구조 이야기</span></button>
+      <button data-dialog="dlg-yangsaeng"><b>양생</b><span>건강상식</span></button>
+      <button data-dialog="dlg-uiseo"><b>의서</b><span>의학상식</span></button>
+    </div>
   </section>
 
   <!-- S5 마당 피날레 -->
@@ -273,8 +292,11 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     </div>
     <div class="copy center" style="top:auto;bottom:9vh">
       <h2>당신의 몸을<br>활짝 웃게 해드립니다</h2>
-      <p>언제든지 당신 곁을 지키겠습니다.<br>편하게 문을 열어주세요.</p>
-      <button id="ctaVisit" style="margin-top:1.4rem;background:var(--hanji);color:var(--ink);border:none;border-radius:.55rem;padding:.85rem 1.5rem;font:500 1rem 'Noto Sans KR';cursor:pointer">방문 안내</button>
+      <p>언제든지<br>편하게 찾아주세요</p>
+      <div style="display:flex;gap:.7rem;justify-content:center;align-items:center;margin-top:1.4rem;flex-wrap:wrap">
+        <button id="ctaVisit" style="background:var(--hanji);color:var(--ink);border:none;border-radius:.55rem;padding:.85rem 1.5rem;font:500 1rem 'Noto Sans KR';cursor:pointer">방문 안내</button>
+        <button id="btnHome" style="background:rgba(10,7,4,.62);color:var(--hanji);border:1px solid rgba(242,232,213,.75);border-radius:.55rem;padding:.85rem 1.5rem;font:500 1rem 'Noto Sans KR';cursor:pointer">처음으로</button>
+      </div>
     </div>
   </section>
 
@@ -446,8 +468,10 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   /* ── 자동재생: 만지지 않으면 영상처럼 흐름(약 70초 1바퀴) ──
      휠/터치/키 조작 시 5초 양보, 입장 게이트(p≥0.257)는 클릭까지 대기,
      모달 열림 중 정지, 우하단 ⏸/▶로 완전 토글. reducedMotion이면 비활성. */
+  /* 자동진행 게이트 상태: 처음으로 클릭 시에도 초기화되도록 바깥 스코프 */
+  const story = { gate: false, hub: false };
   if (!reduced && !params.has("autoplayOff")) {
-    let auto = true, gatePassed = false, hubPassed = false, prevT = performance.now();
+    let auto = true, prevT = performance.now();
     const DUR = 70000, IDLE = 5000, GATE_P = 0.257, HUB_P = 0.700;
     const touch = () => { lastUser = performance.now(); };
     addEventListener("wheel", touch, { passive: true });
@@ -455,8 +479,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     addEventListener("keydown", e => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) touch();
     });
-    gateCta.addEventListener("click", () => { gatePassed = true; });
-    hubCta.addEventListener("click", () => { hubPassed = true; scrollToP(0.88); });
+    gateCta.addEventListener("click", () => { story.gate = true; });
     const apBtn = document.createElement("button");
     const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="6" height="18" rx="1.5" fill="currentColor"/><rect x="14" y="3" width="6" height="18" rx="1.5" fill="currentColor"/></svg>';
     const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20.5 12 6 20.5Z" fill="currentColor"/></svg>';
@@ -471,12 +494,12 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       if (!auto || document.querySelector("dialog[open]")) return;
       if (now - lastUser < IDLE) return;          // 사용자 조작 우선
       const max = document.documentElement.scrollHeight - innerHeight;
-      if (!gatePassed) {
-        if (p > GATE_P + 0.02) gatePassed = true;                    // 사용자가 직접 지나쳤으면 통과 인정
+      if (!story.gate) {
+        if (p > GATE_P + 0.02) story.gate = true;                    // 사용자가 직접 지나쳤으면 통과 인정
         else if (p >= GATE_P) { scrollTo(0, GATE_P * max); return; } // 입장 대기
       }
-      if (!hubPassed) {
-        if (p > HUB_P + 0.02) hubPassed = true;
+      if (!story.hub) {
+        if (p > HUB_P + 0.02) story.hub = true;
         else if (p >= HUB_P) { scrollTo(0, HUB_P * max); return; }   // 허브에서 방문 대기
       }
       if (p >= 0.999) return;                     // 엔딩에서 정지
@@ -509,9 +532,13 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     b.addEventListener("click", () => { scrollToP(0.62); openDlg(b.dataset.dialog); });
   });
   const openVisit = () => openDlg("dlg-visit");
+  hubCta.addEventListener("click", () => { story.hub = true; lastUser = performance.now(); scrollToP(0.88); openDlg("dlg-visit"); });
+  document.querySelectorAll("#hubIndex button[data-dialog]").forEach(b =>
+    b.addEventListener("click", () => openDlg(b.dataset.dialog)));
   document.getElementById("ctaVisit").addEventListener("click", openVisit);
   document.getElementById("ctaTop").addEventListener("click", openVisit);
-  document.getElementById("wordmark").addEventListener("click", () => scrollToP(0));
+  document.getElementById("wordmark").addEventListener("click", () => { story.gate = false; story.hub = false; scrollToP(0); });
+  document.getElementById("btnHome").addEventListener("click", () => { story.gate = false; story.hub = false; lastUser = performance.now(); scrollToP(0); });
   document.querySelectorAll("dialog .close").forEach(b =>
     b.addEventListener("click", () => b.closest("dialog").close()));
 

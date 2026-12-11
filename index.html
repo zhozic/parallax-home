@@ -100,9 +100,19 @@ img{display:block;max-width:100%}
 #hubSvg .room:hover .steam path:nth-child(2){animation-delay:.7s}
 #hubSvg .room:hover .steam path:nth-child(3){animation-delay:1.4s}
 @keyframes steam{0%{transform:translateY(0);opacity:.55}100%{transform:translateY(-26px);opacity:0}}
+#autoPlay{position:fixed;right:12px;bottom:12px;z-index:70;width:46px;height:46px;
+  border-radius:999px;border:1px solid rgba(224,164,92,.65);background:rgba(10,7,4,.94);
+  color:#f7efdd;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#autoPlay svg{width:22px;height:22px}
 #hubHint{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:12;
   font-size:.95rem;color:#eee8d8;letter-spacing:.02em;pointer-events:none;
   transition:opacity .4s ease;text-shadow:0 .06em .3em rgba(8,12,10,.7)}
+#hubCta{position:absolute;right:7%;top:17%;z-index:13;pointer-events:auto;cursor:pointer;
+  border:1px solid rgba(224,164,92,.7);background:rgba(10,7,4,.88);color:#f7efdd;
+  border-radius:999px;padding:.8rem 1.5rem;font:500 1rem "Noto Sans KR";opacity:0;
+  transition:opacity .5s ease;text-shadow:0 .05em .25em rgba(8,12,10,.6)}
+#hubCta.lit{opacity:1}
+#hubCta:hover{background:rgba(196,138,64,.92);color:#171009}
 
 /* mobile quick bar */
 #quickbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
@@ -125,9 +135,10 @@ img{display:block;max-width:100%}
   #s5 .plane>img{object-position:30% 50%}
   /* 세로형은 스태프+카피 전면에 집중 — 수정과는 데스크톱 전용 레이어 */
   #s5-mid-layer{display:none}
-  /* 허브: 화면폭=이미지 비율 박스 → 크롭/넘침 없이 5개 방 전체; 잔디선(top 34vh≈배경 grass59%)과 접지 */
-  #hubWorld{top:34vh;bottom:auto;height:56.25vw;width:100vw!important}
-  #hubWorld>img{object-fit:cover}
+  /* 허브: 세로형 클로즈업(142vw, 16:9 유지) — 잔디선(top 34vh) 접지 */
+  #hubWorld{top:34vh;bottom:auto;height:79.87vw}
+  #hubWorld>img{object-fit:cover;object-position:50% 100%}
+  #hubCta{right:auto;left:50%;top:auto;bottom:17vh;transform:translateX(-50%)}
   .copy{left:4vw;max-width:88vw;padding:1rem 1.15rem 1.2rem}
   .copy.center{left:50%;top:auto;bottom:70px;max-width:76vw}
   #coverTitle{top:20%}
@@ -246,6 +257,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       <h2>지붕을 걷어낸 집,<br>다섯 개의 자리</h2>
     </div>
     <div id="hubHint">공간을 눌러 내용을 살펴보세요</div>
+    <button id="hubCta">저녁 인사를 만나러 가기</button>
   </section>
 
   <!-- S5 마당 피날레 -->
@@ -343,6 +355,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   const coverTitle = document.getElementById("coverTitle");
   const gateCta = document.getElementById("gateCta");
   const hubHint = document.getElementById("hubHint");
+  const hubCta = document.getElementById("hubCta");
   const hubWorld = document.getElementById("hubWorld");
   const loader = document.getElementById("stage-loader");
   const params = new URLSearchParams(location.search);
@@ -351,9 +364,11 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   const finePointer = matchMedia("(pointer: fine)").matches && !reduced;
 
   let p = 0, pointerX = 0, pointerY = 0, hubPan = 0, panMax = 0;
+  let lastUser = performance.now();   // 자동재생: 마지막 사용자 조작 시각
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const scrollToP = (target, instant = false) => {
+    lastUser = performance.now();
     const max = document.documentElement.scrollHeight - innerHeight;
     scrollTo({ top: target * max, behavior: instant || reduced ? "auto" : "smooth" });
   };
@@ -361,12 +376,13 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   function measure() {
     const narrow = innerWidth / innerHeight < 16 / 9;
     const portrait = innerWidth < innerHeight;
-    hubWorld.style.width = portrait ? "100vw" : (narrow ? "150vw" : "100vw");
-    panMax = (narrow && !portrait) ? (hubWorld.clientWidth - innerWidth) / 2 : 0;
-    if (portrait || !narrow) hubPan = 0;
-    // 세로 화면: 허브 이미지 contain → SVG도 meet로 맞춰 핫스팟 어긋남 방지
+    // 데스크톱 1.45배 / 모바일 1.42배 클로즈업(하단 고정 — 라벨·마당 방 유지) — 좌우 여유분은 드래그 패닝
+    hubWorld.style.width = portrait ? "142vw" : (narrow ? "150vw" : "145vw");
+    panMax = Math.max(0, (hubWorld.clientWidth - innerWidth) / 2);
+    if (panMax <= 0) hubPan = 0;
+    // 세로: meet(16:9 박스), 가로: YMax slice — img object-position:50% 100%와 동일한 하단 기준 크롭
     document.getElementById("hubSvg")
-      .setAttribute("preserveAspectRatio", portrait ? "xMidYMid meet" : "xMidYMid slice");
+      .setAttribute("preserveAspectRatio", portrait ? "xMidYMid meet" : "xMidYMax slice");
   }
   addEventListener("resize", measure); measure();
 
@@ -399,6 +415,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       }
       if (s.el.id === "s2") gateCta.classList.toggle("lit", t > 0.18);
       if (s.el.id === "s4") hubHint.style.opacity = t > 0.7 ? 0 : 1;
+      if (s.el.id === "s4") hubCta.classList.toggle("lit", t > 0.42 && t < 0.96);
     }
     // door wipe: late S2 닫힘 → early S3 열림, 장면 교체는 문 뒤에서
     const close = smooth(0.235, 0.325, p);
@@ -425,6 +442,47 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
 
   // portal: gate click -> 문이 닫혔다 열리며 산속으로
   gateCta.addEventListener("click", () => scrollToP(0.455));
+
+  /* ── 자동재생: 만지지 않으면 영상처럼 흐름(약 70초 1바퀴) ──
+     휠/터치/키 조작 시 5초 양보, 입장 게이트(p≥0.257)는 클릭까지 대기,
+     모달 열림 중 정지, 우하단 ⏸/▶로 완전 토글. reducedMotion이면 비활성. */
+  if (!reduced && !params.has("autoplayOff")) {
+    let auto = true, gatePassed = false, hubPassed = false, prevT = performance.now();
+    const DUR = 70000, IDLE = 5000, GATE_P = 0.257, HUB_P = 0.700;
+    const touch = () => { lastUser = performance.now(); };
+    addEventListener("wheel", touch, { passive: true });
+    addEventListener("touchmove", touch, { passive: true });
+    addEventListener("keydown", e => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) touch();
+    });
+    gateCta.addEventListener("click", () => { gatePassed = true; });
+    hubCta.addEventListener("click", () => { hubPassed = true; scrollToP(0.88); });
+    const apBtn = document.createElement("button");
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="6" height="18" rx="1.5" fill="currentColor"/><rect x="14" y="3" width="6" height="18" rx="1.5" fill="currentColor"/></svg>';
+    const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20.5 12 6 20.5Z" fill="currentColor"/></svg>';
+    apBtn.id = "autoPlay"; apBtn.setAttribute("aria-label", "자동재생 토글"); apBtn.innerHTML = ICON_PAUSE;
+    apBtn.addEventListener("click", () => {
+      auto = !auto; apBtn.innerHTML = auto ? ICON_PAUSE : ICON_PLAY; lastUser = performance.now();
+    });
+    document.body.appendChild(apBtn);
+    requestAnimationFrame(function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min(60, now - prevT); prevT = now;
+      if (!auto || document.querySelector("dialog[open]")) return;
+      if (now - lastUser < IDLE) return;          // 사용자 조작 우선
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (!gatePassed) {
+        if (p > GATE_P + 0.02) gatePassed = true;                    // 사용자가 직접 지나쳤으면 통과 인정
+        else if (p >= GATE_P) { scrollTo(0, GATE_P * max); return; } // 입장 대기
+      }
+      if (!hubPassed) {
+        if (p > HUB_P + 0.02) hubPassed = true;
+        else if (p >= HUB_P) { scrollTo(0, HUB_P * max); return; }   // 허브에서 방문 대기
+      }
+      if (p >= 0.999) return;                     // 엔딩에서 정지
+      scrollTo(0, Math.min(max, scrollY + max * dt / DUR));
+    });
+  }
 
   // hub drag-pan (narrow view only)
   let dragging = null;

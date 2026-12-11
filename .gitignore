@@ -1,0 +1,7 @@
+# 생성 원본·QA 산출물 (Pages 번들 제외)
+work/
+qa-captures/
+.vendor/
+node_modules/
+*.log
+.DS_Store

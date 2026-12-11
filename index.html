@@ -67,11 +67,12 @@ img{display:block;max-width:100%}
 #s1-gate-layer{z-index:7;pointer-events:none}
 #gateCta{position:absolute;right:50%;bottom:12%;transform:translateX(50%);z-index:8;
   pointer-events:auto;cursor:pointer;
-  border:1px solid rgba(224,164,92,.65);background:rgba(20,14,8,.45);color:var(--hanji);
+  border:1px solid rgba(224,164,92,.65);background:rgba(14,10,6,.82);color:var(--hanji);
   border-radius:999px;padding:.95rem 1.7rem;font:500 1.05rem "Noto Sans KR";
-  opacity:0;transition:opacity .5s ease;text-shadow:0 .05em .25em rgba(8,12,10,.6)}
+  opacity:0;transition:opacity .5s ease;text-shadow:0 .05em .25em rgba(8,12,10,.6);
+  box-shadow:0 .35em 1.2em rgba(8,12,10,.55)}
 #gateCta.lit{opacity:1}
-#gateCta:hover{background:rgba(224,164,92,.3)}
+#gateCta:hover{background:rgba(196,138,64,.92)}
 
 /* door wipe: 실제 문짝 텍스처 좌우 반쪽 */
 #doors{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex}
@@ -124,11 +125,13 @@ img{display:block;max-width:100%}
   #s5 .plane>img{object-position:30% 50%}
   #s5-mid-layer>img{object-position:78% 42%}
   #s5-mid-layer{z-index:7}
-  /* 허브는 통째로: contain으로 5개 방 전부 노출(SVG meet과 짝) */
-  #hubWorld>img{object-fit:contain}
+  /* 허브: 화면폭=이미지 비율 박스 → 크롭/넘침 없이 5개 방 전체 */
+  #hubWorld{top:30vh;bottom:auto;height:56.25vw;width:100vw!important}
+  #hubWorld>img{object-fit:cover}
   .copy{left:4vw;max-width:88vw;padding:1rem 1.15rem 1.2rem}
   .copy.center{left:50%;top:auto;bottom:70px;max-width:76vw}
   #coverTitle{top:20%}
+  #hubHint{white-space:nowrap;font-size:.78rem;letter-spacing:0}
   #gateCta{bottom:14%;font-size:.98rem;padding:.85rem 1.4rem}
   dialog .head{height:150px}
 }
@@ -211,28 +214,28 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       <img src="assets/layers/s4-hanok-3840.webp" alt="지붕을 걷어낸 한의원 한옥">
       <svg id="hubSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="group" aria-label="다섯 공간 핫스팟">
         <g class="room" data-dialog="dlg-jinmaek" tabindex="0" role="button" aria-label="진맥">
-          <rect class="body" x="835" y="450" width="260" height="190" rx="18"/>
-          <circle class="pulse" cx="965" cy="545" r="40" fill="none" stroke="#ffd98f" stroke-width="4"/>
-          <text x="965" y="666" text-anchor="middle">진맥</text>
+          <rect class="body" x="915" y="425" width="240" height="275" rx="18"/>
+          <circle class="pulse" cx="1035" cy="562" r="40" fill="none" stroke="#ffd98f" stroke-width="4"/>
+          <text x="1035" y="726" text-anchor="middle">진맥</text>
         </g>
         <g class="room" data-dialog="dlg-chimgu" tabindex="0" role="button" aria-label="침구">
-          <rect class="body" x="230" y="420" width="310" height="210" rx="18"/>
-          <text x="385" y="656" text-anchor="middle">침구</text>
+          <rect class="body" x="435" y="425" width="235" height="275" rx="18"/>
+          <text x="552" y="726" text-anchor="middle">침구</text>
         </g>
         <g class="room" data-dialog="dlg-uiseo" tabindex="0" role="button" aria-label="의서">
-          <rect class="body" x="568" y="440" width="222" height="200" rx="18"/>
-          <text x="679" y="666" text-anchor="middle">의서</text>
+          <rect class="body" x="685" y="425" width="215" height="275" rx="18"/>
+          <text x="792" y="726" text-anchor="middle">의서</text>
         </g>
         <g class="room" data-dialog="dlg-tangyak" tabindex="0" role="button" aria-label="탕약">
-          <rect class="body" x="300" y="668" width="500" height="132" rx="18"/>
+          <rect class="body" x="190" y="420" width="230" height="280" rx="18"/>
           <g class="steam" stroke="#e9e4d8" stroke-width="5" fill="none" stroke-linecap="round">
-            <path d="M470 664 c 6 -14, -6 -22, 4 -34"/><path d="M510 664 c 6 -14, -6 -22, 4 -34"/><path d="M550 664 c 6 -14, -6 -22, 4 -34"/>
+            <path d="M272 640 c 6 -14, -6 -22, 4 -34"/><path d="M305 634 c 6 -14, -6 -22, 4 -34"/><path d="M338 642 c 6 -14, -6 -22, 4 -34"/>
           </g>
-          <text x="550" y="826" text-anchor="middle">탕약</text>
+          <text x="305" y="726" text-anchor="middle">탕약</text>
         </g>
         <g class="room" data-dialog="dlg-yangsaeng" tabindex="0" role="button" aria-label="양생">
-          <rect class="body" x="860" y="675" width="470" height="140" rx="18"/>
-          <text x="1095" y="841" text-anchor="middle">양생</text>
+          <rect class="body" x="1208" y="695" width="272" height="110" rx="18"/>
+          <text x="1344" y="831" text-anchor="middle">양생</text>
         </g>
       </svg>
     </div>
@@ -358,7 +361,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   function measure() {
     const narrow = innerWidth / innerHeight < 16 / 9;
     const portrait = innerWidth < innerHeight;
-    hubWorld.style.width = narrow ? "150vw" : "100vw";
+    hubWorld.style.width = portrait ? "100vw" : (narrow ? "150vw" : "100vw");
     panMax = (narrow && !portrait) ? (hubWorld.clientWidth - innerWidth) / 2 : 0;
     if (portrait || !narrow) hubPan = 0;
     // 세로 화면: 허브 이미지 contain → SVG도 meet로 맞춰 핫스팟 어긋남 방지

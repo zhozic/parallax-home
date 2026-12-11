@@ -151,8 +151,9 @@ img{display:block;max-width:100%}
   #hubWorld{top:34vh;bottom:auto;height:79.87vw}
   #hubWorld>img{object-fit:cover;object-position:50% 100%}
   #hubCta{right:auto;left:50%;top:auto;bottom:17vh;transform:translateX(-50%)}
-  #hubIndex{right:4vw;left:4vw;top:auto;bottom:25vh;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.4rem}
-  #hubIndex button{flex-direction:row;align-items:baseline;gap:.45rem;padding:.38rem .7rem}
+  #hubIndex{right:3vw;left:3vw;top:auto;bottom:24vh;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:.4rem}
+  #hubIndex::-webkit-scrollbar{display:none}
+  #hubIndex button{flex:0 0 auto;flex-direction:row;align-items:baseline;gap:.4rem;padding:.34rem .65rem}
   #hubIndex b{font-size:.85rem}
   #hubIndex span{font-size:.68rem}
   .copy{left:4vw;max-width:88vw;padding:1rem 1.15rem 1.2rem}

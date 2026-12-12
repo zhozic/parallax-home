@@ -1,0 +1,239 @@
+:root {
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-block: 4.5rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html { scroll-padding-top: calc(var(--header-block) + var(--safe-top)); }
+body { overflow-wrap: anywhere; word-break: keep-all; }
+button, a { -webkit-tap-highlight-color: rgba(224, 164, 92, .24); }
+:focus-visible { outline: 2px solid #f7d899; outline-offset: 3px; }
+
+#chrome {
+  position: sticky;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  padding: calc(.5rem + var(--safe-top)) max(var(--gutter), var(--safe-right))
+    .5rem max(var(--gutter), var(--safe-left));
+  min-height: var(--header-block);
+  background: #14201c;
+  border-bottom: 1px solid rgba(242, 232, 213, .24);
+  opacity: 1;
+  pointer-events: auto;
+}
+#wordmark, #ctaTop, #autoPlay { position: static; }
+#wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; }
+#roomJump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hanji);
+  font-size: .875rem;
+  text-underline-offset: .2em;
+}
+#ctaTop {
+  min-height: 44px;
+  font: 500 .875rem/1.35 "Noto Sans KR", system-ui, sans-serif;
+  padding: .5rem .75rem;
+}
+#gateCta, #hubCta, #btnHome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-align: center;
+  text-decoration: none;
+}
+#gateCta, #hubCta { visibility: hidden; }
+#gateCta.lit, #hubCta.lit { visibility: visible; }
+.ending-actions {
+  display: flex;
+  justify-content: center;
+  gap: .7rem;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+}
+#btnHome {
+  padding: .7rem 1.2rem;
+  border: 1px solid rgba(242, 232, 213, .75);
+  border-radius: .55rem;
+  background: rgba(10, 7, 4, .62);
+  color: var(--hanji);
+}
+.copy p { font-size: clamp(1rem, 1.15vw, 1.15rem); }
+#coverTitle .sub { max-width: min(100% - 2rem, 36rem); }
+
+.story-mode #chrome { position: fixed; background: rgba(20, 32, 28, .95); }
+.story-mode #roomJump { display: none; }
+.story-mode .scene-art { position: absolute; inset: 0; }
+.story-mode #scroller { height: 620svh; }
+.story-mode #hubWorld > img { object-position: 50% 100%; }
+.story-mode #s4 .copy { top: calc(var(--header-block) + var(--safe-top) + 1rem); max-width: min(26rem, 42vw); }
+.story-mode #s5 .copy { top: auto; bottom: max(9svh, calc(1rem + var(--safe-bottom))); width: min(30rem, 90vw); max-width: none; }
+.story-mode #hubIndex { bottom: max(1.5rem, calc(1rem + var(--safe-bottom))); }
+.story-mode #autoPlay { background: #231a11; }
+
+body:not(.story-mode) #stage {
+  position: relative;
+  overflow: visible;
+  padding: 0 max(var(--gutter), var(--safe-right)) calc(2rem + var(--safe-bottom))
+    max(var(--gutter), var(--safe-left));
+}
+body:not(.story-mode) #scroller,
+body:not(.story-mode) #doors,
+body:not(.story-mode) #stage-loader,
+body:not(.story-mode) #hubHint,
+body:not(.story-mode) #autoPlay,
+body:not(.story-mode) .wide-break { display: none; }
+body:not(.story-mode) .scene {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: clamp(.85rem, 3vw, 1.4rem);
+  max-width: 50rem;
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6vw, 3rem);
+  border-bottom: 1px solid rgba(242, 232, 213, .20);
+  visibility: visible;
+  opacity: 1;
+  will-change: auto;
+}
+body:not(.story-mode) .scene:last-of-type { border-bottom: 0; }
+body:not(.story-mode) .scene-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: .7rem;
+  background: #1b2620;
+}
+body:not(.story-mode) .plane { inset: 0; will-change: auto; }
+body:not(.story-mode) .copy,
+body:not(.story-mode) #coverTitle {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: auto;
+  max-width: 36rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  text-align: left;
+  transform: none;
+  will-change: auto;
+}
+body:not(.story-mode) #coverTitle,
+body:not(.story-mode) #s4 .copy { grid-row: 1; }
+body:not(.story-mode) #coverTitle h1 {
+  font-size: clamp(2rem, 1.1rem + 4.6vw, 3.65rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+body:not(.story-mode) .copy h2 { font-size: clamp(1.55rem, 1rem + 2.5vw, 2.65rem); }
+body:not(.story-mode) #coverTitle .sub {
+  display: block;
+  max-width: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+body:not(.story-mode) #coverTitle .sub,
+body:not(.story-mode) .copy p {
+  margin-top: .65rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+body:not(.story-mode) #hubWorld {
+  inset: 0;
+  width: 100%;
+  touch-action: auto;
+  transform: none;
+  will-change: auto;
+}
+body:not(.story-mode) #hubSvg .room text { display: none; }
+body:not(.story-mode) #hubIndex {
+  position: static;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  justify-content: stretch;
+}
+body:not(.story-mode) #hubIndex button { min-width: 0; min-height: 48px; padding: .6rem .75rem; }
+body:not(.story-mode) #hubIndex b { font: 600 1rem/1.45 "Noto Sans KR", system-ui, sans-serif; }
+body:not(.story-mode) #hubIndex span { font: 400 .875rem/1.45 "Noto Sans KR", system-ui, sans-serif; }
+body:not(.story-mode) #gateCta,
+body:not(.story-mode) #hubCta {
+  position: static;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  padding: .65rem 1rem;
+}
+body:not(.story-mode) .ending-actions { justify-content: flex-start; }
+
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(35rem, calc(100% - 2rem - var(--safe-left) - var(--safe-right)));
+  max-width: none;
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem - var(--safe-top) - var(--safe-bottom));
+  overscroll-behavior: contain;
+}
+dialog .head { height: clamp(5rem, 22vh, 11.875rem); }
+dialog .body { padding: clamp(1rem, 4vw, 1.6rem); }
+dialog p { font-size: 1rem; }
+dialog p + p { margin-top: .65rem; }
+dialog button.close {
+  position: sticky;
+  top: .55rem;
+  z-index: 1;
+  display: block;
+  min-height: 44px;
+  margin: .55rem .55rem -3.3rem auto;
+}
+dialog button.close:focus-visible { outline-color: #edba71; }
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Keep the full 16:9 prop layers until the stage clips their final positions. */
+.story-mode #s5 .scene-art { container-type: size; }
+.story-mode #s5 .plane {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: max(116cqw, calc(112cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+#s5-mid-layer > img {
+  transform: translate(var(--tray-inset, 0%), 8%) scale(.5);
+  transform-origin: 90% 85%;
+}
+#s5-lantern-layer > img {
+  transform: translate(var(--lantern-inset, -4%), 3.5%) scale(.75);
+  transform-origin: 90% top;
+  filter: brightness(.86);
+  mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent), linear-gradient(to right, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.story-mode #s5 {
+  --tray-inset: -5.5%;
+  --lantern-inset: -9.5%;
+}
+@media (max-aspect-ratio: 7/5) {
+  .story-mode #s5 {
+    --tray-inset: -9%;
+    --lantern-inset: -13%;
+  }
+}

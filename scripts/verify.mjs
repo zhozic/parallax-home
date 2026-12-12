@@ -21,7 +21,7 @@ for (const [i, m] of scripts.entries()) {
 }
 
 // 3) 주요 id 연결 무결성 (JS가 참조하는 id 존재)
-for (const id of ["s1","s2","s3","s4","s5","doorL","doorR","chrome","coverTitle","gateCta","hubHint","hubWorld","stage-loader","ctaVisit","ctaTop","wordmark","quickbar","dlg-jinmaek","dlg-chimgu","dlg-tangyak","dlg-yangsaeng","dlg-uiseo","dlg-visit"]) {
+for (const id of ["s1","s2","s3","s4","s5","doorL","doorR","chrome","coverTitle","coverCta","roomJump","gateCta","hubHint","hubWorld","stage-loader","ctaVisit","ctaTop","wordmark","btnHome","dlg-jinmaek","dlg-chimgu","dlg-tangyak","dlg-yangsaeng","dlg-uiseo","dlg-director","dlg-visit"]) {
   if (!html.includes(`id="${id}"`)) { console.log("MISSING ID:", id); missing++; }
 }
 console.log(missing === 0 ? "VERIFY_PASS" : "VERIFY_FAIL " + missing);

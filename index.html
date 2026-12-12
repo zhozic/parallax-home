@@ -28,9 +28,11 @@ img{display:block;max-width:100%}
 #stage-loader span{font-family:"Noto Serif KR",serif;font-size:1.3rem;letter-spacing:.35em;color:var(--paper)}
 
 /* scenes & planes */
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity;background:#101614}
 .plane{position:absolute;inset:-6% -8%;will-change:transform}
-.plane>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plane>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .6s ease}
+.plane>img.onlined{opacity:1}
 
 /* copy pockets — 본문 뒤 어두운 베일(스크림)로 픽셀 대비 확보 */
 .copy{position:absolute;left:8%;top:16%;max-width:44ch;z-index:5;
@@ -38,7 +40,7 @@ img{display:block;max-width:100%}
   background:linear-gradient(115deg,rgba(8,12,10,.86),rgba(8,12,10,.62) 85%,rgba(8,12,10,.3));
   backdrop-filter:blur(4px)}
 .copy.center{left:50%;transform:translateX(-50%);text-align:center;max-width:30ch;
-  background:radial-gradient(95% 78% at 50% 100%,rgba(8,12,10,.88),rgba(8,12,10,.52) 58%,rgba(8,12,10,0))}
+  background:radial-gradient(98% 86% at 50% 100%,rgba(8,12,10,.94),rgba(8,12,10,.62) 64%,rgba(8,12,10,0))}
 .copy h2{font-family:"Noto Serif KR",serif;font-weight:700;
   font-size:clamp(1.9rem,min(4.6vw,7.4dvh),3.6rem);line-height:1.25;
   letter-spacing:-.02em;color:var(--hanji);text-shadow:0 .05em .3em rgba(8,12,10,.45)}
@@ -76,11 +78,16 @@ img{display:block;max-width:100%}
   box-shadow:0 .35em 1.2em rgba(8,12,10,.55)}
 #gateCta.lit{opacity:1}
 #gateCta:hover{background:rgba(196,138,64,.92)}
+#coverCta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:2.4rem;
+  border:1px solid rgba(224,164,92,.75);background:rgba(14,10,6,.86);color:var(--hanji);
+  border-radius:999px;padding:1rem 2.1rem;font:500 1.1rem "Noto Sans KR";text-decoration:none;
+  text-shadow:0 .05em .25em rgba(8,12,10,.6);box-shadow:0 .35em 1.2em rgba(8,12,10,.55);
+  transition:background .25s ease}
+#coverCta:hover{background:rgba(196,138,64,.92);color:#171009}
 
-/* door wipe: 실제 문짝 텍스처 좌우 반쪽 */
+/* door wipe: 실제 문짝 텍스처 좌우 반쪽 — 배경은 JS가 필요한 시점 직전에 붙인다 */
 #doors{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex}
-#doors .door{flex:1;background-image:url("assets/layers/s2-door-3840.webp");
-  background-size:200% 100%;will-change:transform}
+#doors .door{flex:1;background-size:200% 100%;will-change:transform;background-color:#1a120a}
 #doorL{background-position:0% 50%;transform:translateX(-101%)}
 #doorR{background-position:100% 50%;transform:translateX(101%)}
 
@@ -174,6 +181,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     <div id="coverTitle">
       <h1>사암한의원으로 <br class="wide-break">가는 길</h1>
       <p class="sub">일상에 쫓겨서 내 몸 돌볼 시간과 장소가 없다. <br class="wide-break">몸은 더이상 웃지 않는다. 고통과 피로만 호소할뿐.</p>
+      <a id="coverCta" href="#s2">한의원 들어가기</a>
     </div>
 </section>
 
@@ -181,7 +189,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   <section class="scene" id="s2" aria-label="한의원 문앞">
     <div class="scene-art">
       <div class="plane" data-speed="0.05">
-        <img src="assets/layers/s2-scene-3840.webp" alt="한의원의 나무 문">
+        <img data-src="assets/layers/s2-scene-3840.webp" alt="한의원의 나무 문">
       </div>
     </div>
     <div class="copy">
@@ -194,13 +202,13 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   <section class="scene" id="s3" aria-label="산속 풍경">
     <div class="scene-art">
       <div class="plane" data-speed="0.05">
-        <img src="assets/layers/s3-scene-3840.webp" alt="녹음이 깊은 산과 안개">
+        <img data-src="assets/layers/s3-scene-3840.webp" alt="녹음이 깊은 산과 안개">
       </div>
       <div class="plane" data-speed="0.18">
-        <img src="assets/layers/s3-mid-3840.webp" alt="">
+        <img data-src="assets/layers/s3-mid-3840.webp" alt="">
       </div>
       <div class="plane" data-speed="0.5" data-pointer="-1.5">
-        <img src="assets/layers/s3-near-3840.webp" alt="">
+        <img data-src="assets/layers/s3-near-3840.webp" alt="">
       </div>
     </div>
     <div class="copy">
@@ -213,10 +221,10 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   <section class="scene" id="s4" aria-label="한의원 다섯 공간">
     <div class="scene-art">
       <div class="plane" data-speed="0.04">
-        <img src="assets/layers/s4-scene-3840.webp" alt="안개 낀 산 너머">
+        <img data-src="assets/layers/s4-scene-3840.webp" alt="안개 낀 산 너머">
       </div>
       <div id="hubWorld" data-speed="0.12">
-        <img src="assets/layers/s4-hanok-3840.webp" alt="지붕을 걷어낸 한의원 한옥">
+        <img data-src="assets/layers/s4-hanok-3840.webp" alt="지붕을 걷어낸 한의원 한옥">
         <svg id="hubSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="group" aria-label="다섯 공간 핫스팟">
           <g class="room" data-dialog="dlg-jinmaek" tabindex="0" role="button" aria-label="진맥">
             <rect class="body" x="835" y="450" width="260" height="190" rx="18"/>
@@ -249,7 +257,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
         </svg>
       </div>
       <div class="plane" data-speed="0.46" data-pointer="-1.6">
-        <img src="assets/layers/s4-near-3840.webp" alt="">
+        <img data-src="assets/layers/s4-near-3840.webp" alt="">
       </div>
     </div>
     <div class="copy">
@@ -266,20 +274,20 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       <button data-dialog="dlg-uiseo"><b>의서</b><span>의학상식</span></button>
       <button data-dialog="dlg-director"><b>원장소개</b><span>한의사 조호직</span></button>
     </div>
-      <a id="hubCta" href="#s5">다 나은것 같아요~</a>
+      <a id="hubCta" href="#s5">저녁 마당으로</a>
 </section>
 
   <!-- S5 마당 피날레 -->
   <section class="scene" id="s5" aria-label="저녁 마당">
     <div class="scene-art">
       <div class="plane" data-speed="0.05">
-        <img src="assets/layers/s5-scene-3840.webp" alt="푸른 시각의 한의원 마당">
+        <img data-src="assets/layers/s5-scene-3840.webp" alt="푸른 시각의 한의원 마당">
       </div>
       <div class="plane" id="s5-mid-layer" data-speed="0.18">
-        <img src="assets/layers/s5-mid-3840.webp" alt="">
+        <img data-src="assets/layers/s5-mid-3840.webp" alt="">
       </div>
       <div class="plane" id="s5-lantern-layer" data-speed="0.18" data-pointer="-1.4">
-        <img src="assets/layers/s5-near-3840.webp" alt="">
+        <img data-src="assets/layers/s5-near-3840.webp" alt="">
       </div>
     </div>
     <div class="copy center">
@@ -301,44 +309,44 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   <div id="stage-loader"><span>사암한의원</span></div>
 </main>
 
-<dialog id="dlg-jinmaek" aria-labelledby="dlg-jinmaek-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-jinmaek.webp" alt="진맥 공간 일러스트"></div><div class="body">
+<dialog id="dlg-jinmaek" aria-labelledby="dlg-jinmaek-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-jinmaek.webp" alt="진맥 공간 일러스트"></div><div class="body">
   <h3 id="dlg-jinmaek-title">맥이 알려주는 몸의 순서</h3>
   <p>손끝으로 잡는 세 치의 맥은 몸이 지금 어디에 힘을 쓰고 있는지 보여주는 지도와 같습니다. 초진에서는 문진과 체질 파악에 충분한 시간을 씁니다. 사암침법의 경맥 진단 철학은 그 지도 위에서 치료 방향을 잡는 일입니다.</p>
   <p class="note">본 내용은 진료 이해를 돕기 위한 정보이며, 개별 상태에 대한 판단은 진료를 통해 확인됩니다.</p>
   </div></dialog>
 
-<dialog id="dlg-chimgu" aria-labelledby="dlg-chimgu-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-chimgu.webp" alt="침구 공간 일러스트"></div><div class="body">
+<dialog id="dlg-chimgu" aria-labelledby="dlg-chimgu-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-chimgu.webp" alt="침구 공간 일러스트"></div><div class="body">
   <h3 id="dlg-chimgu-title">바늘과 온기가 닿는 자리</h3>
   <p>침은 막힌 흐름의 지점을 짚고, 뜸은 지나치게 힘을 뺀 자리에 온기를 대신 실어 줍니다. 통증 양상과 생활 습관에 따라 침, 뜸, 약침 중 적절한 조합을 진료실에서 함께 정합니다.</p>
   <p class="note">본 내용은 진료 이해를 돕기 위한 정보입니다.</p>
   </div></dialog>
 
-<dialog id="dlg-tangyak" aria-labelledby="dlg-tangyak-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-tangyak.webp" alt="탕약 공간 일러스트"></div><div class="body">
+<dialog id="dlg-tangyak" aria-labelledby="dlg-tangyak-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-tangyak.webp" alt="탕약 공간 일러스트"></div><div class="body">
   <h3 id="dlg-tangyak-title">달이는 시간의 차이</h3>
   <p>같은 처방도 어디서 어떻게 달이는지에 따라 결이 달라집니다. 원내 탕전에서는 본초 선별 기록을 남기고, 환제와 외용고 같은 제형도 환자 상황에 맞춰 조제합니다.</p>
   <p class="note">본 내용은 진료 이해를 돕기 위한 정보입니다.</p>
   </div></dialog>
 
-<dialog id="dlg-yangsaeng" aria-labelledby="dlg-yangsaeng-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-yangsaeng.webp" alt="양생 공간 일러스트"></div><div class="body">
+<dialog id="dlg-yangsaeng" aria-labelledby="dlg-yangsaeng-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-yangsaeng.webp" alt="양생 공간 일러스트"></div><div class="body">
   <h3 id="dlg-yangsaeng-title">계절과 체질에 맞는 하루</h3>
   <p>치료실 밖의 하루가 치료의 절반입니다. 계절별 섭생법과 체질별 식이, 생활 관리 가이드를 진료 기록과 연결해 안내합니다.</p>
   <p class="note">본 내용은 진료 이해를 돕기 위한 정보입니다.</p>
   </div></dialog>
 
-<dialog id="dlg-uiseo" aria-labelledby="dlg-uiseo-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-uiseo.webp" alt="의서 공간 일러스트"></div><div class="body">
+<dialog id="dlg-uiseo" aria-labelledby="dlg-uiseo-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-uiseo.webp" alt="의서 공간 일러스트"></div><div class="body">
   <h3 id="dlg-uiseo-title">오래된 글이 남긴 물음</h3>
   <p>영추와 상한론, 동의수세보원은 지금도 진료실에서 다시 펼쳐 보는 책입니다. 원장의 서평 아카이브와 고전 해설을 이곳에 차곡차곡 쌓아 두고 있습니다.</p>
   <p class="note">본 내용은 진료 이해를 돕기 위한 정보입니다.</p>
   </div></dialog>
 
-<dialog id="dlg-director" aria-labelledby="dlg-director-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-jinmaek.webp" alt="진료실 모습"></div><div class="body">
+<dialog id="dlg-director" aria-labelledby="dlg-director-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-jinmaek.webp" alt="진료실 모습"></div><div class="body">
   <h3 id="dlg-director-title">한의사 조호직</h3>
   <p>안녕하세요, 사암한의원 원장 조호직입니다. 몸을 고칠 대상으로 보지 않고, 이야기를 가진 한 사람으로 봅니다. 맥을 타고 올라오는 신호와 하루의 습관을 함께 풀어내면서, 왜 무리가 왔는지를 먼저 이해시키는 진료를 합니다.</p>
   <p>가족의 몸을 돌본다는 마음으로, 오늘보다 내일이 한결 가벼운 몸을 만드는 데 함께하겠습니다.</p>
   <p class="note">본 내용은 원장 소개를 위한 안내입니다.</p>
   </div></dialog>
 
-<dialog id="dlg-visit" aria-labelledby="dlg-visit-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img src="assets/modal/m-yangsaeng.webp" alt="마당 일러스트"></div><div class="body">
+<dialog id="dlg-visit" aria-labelledby="dlg-visit-title"><button class="close" type="button" autofocus>닫기</button><div class="head"><img data-src="assets/modal/m-yangsaeng.webp" alt="마당 일러스트"></div><div class="body">
   <h3 id="dlg-visit-title">방문 안내</h3>
   <p>주소, 진료 시간, 연락처는 확정되는 대로 안내하겠습니다.</p>
   </div></dialog>
@@ -399,6 +407,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     if (!cinematic) return;
     for (const s of scenes) {
       const inS = p >= s.a - 0.045 && p <= s.b + 0.045;
+      if (inS || (p >= s.a - 0.06 && p < s.a)) ensureScene(s.el);
       // 크로스페이드: 장면 경계에서 순간 스위치 대신 3.5% 구간 블렌드
       const op = (s.a === 0 ? 1 : smooth(s.a, s.a + 0.035, p)) * (1 - smooth(s.b, s.b + 0.035, p));
       s.el.style.opacity = op;
@@ -429,6 +438,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
       if (s.el.id === "s4") hubCta.classList.toggle("lit", t > 0.42 && t < 0.96);
     }
     // door wipe: late S2 닫힘 → early S3 열림, 장면 교체는 문 뒤에서
+    if (p > 0.1) ensureDoors();
     const close = smooth(0.235, 0.325, p);
     const open = smooth(0.355, 0.45, p);
     const d = clamp(close * 101 - open * 101, 0, 101);
@@ -437,6 +447,33 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   }
 
   let ticking = false;
+  // 이미지 점진 준비: 들어올 장면 직전 + 문 직전에만 (일괄 디코딩 금지)
+  function ensureScene(el) {
+    el.querySelectorAll("img[data-src]").forEach(im => {
+      if (im._q) return;
+      im._q = 1;
+      im.addEventListener("load", () => im.classList.add("onlined"), { once: true });
+      im.src = im.dataset.src;
+      if (im.decode) im.decode().catch(() => {});
+    });
+  }
+  let doorsReady = false;
+  function ensureDoors() {
+    if (doorsReady) return;
+    doorsReady = true;
+    for (const id of ["doorL", "doorR"])
+      document.getElementById(id).style.backgroundImage = 'url("assets/layers/s2-door-3840.webp")';
+  }
+  // 스택형(모바일)만 교차관측 — 스토리모드는 p 게이트로 준비 시점을 제어
+  function armIO() {
+    if (armIO.on) return;
+    armIO.on = true;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { ensureScene(e.target); io.unobserve(e.target); }
+    }), { rootMargin: "120% 0px" });
+    document.querySelectorAll(".scene").forEach(el => io.observe(el));
+  }
+  if (!cinematic) armIO();
   addEventListener("scroll", () => {
     if (!cinematic) return;
     p = clamp(scrollY / scrollRange(), 0, 1);
@@ -458,20 +495,27 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     scrollToP(0.455);
   });
 
-  /* ── 자동재생: 만지지 않으면 영상처럼 흐름(약 70초 1바퀴) ──
-     휠/터치/키 조작 시 5초 양보, 입장 게이트(p≥0.257)는 클릭까지 대기,
-     모달 열림 중 정지, 우하단 ⏸/▶로 완전 토글. reducedMotion이면 비활성. */
+  // 첫 화면 입장 버튼: 데스크톱은 게이트(문 전환)로 이어감, 모바일/스택형은 #s2 앵커 그대로
+  document.getElementById("coverCta").addEventListener("click", event => {
+    if (!cinematic) return;
+    event.preventDefault();
+    scrollToP(0.257);
+  });
+  // 상단 '진료 공간': 데스크톱은 허브 바로 보기, 스택형은 #s4 앵커
+  document.getElementById("roomJump").addEventListener("click", event => {
+    if (!cinematic) return;
+    event.preventDefault();
+    scrollToP(0.62);
+  });
+
+  /* ── 자동재생: 첫 방문은 정지. ▶ 누르면 지금 위치에서 시작(약 70초 1바퀴) ──
+     휠/터치/키 조작이 있으면 정지로 되돌아옴(다시 ▶ 필요), 상세창 열림 중 정지,
+     입장 게이트(p≥0.257)·허브(p≥0.700)에서 클릭 대기. reducedMotion이면 비활성. */
   /* 자동진행 게이트 상태: 처음으로 클릭 시에도 초기화되도록 바깥 스코프 */
   const story = { gate: false, hub: false };
   if (!params.has("autoplayOff")) {
-    let auto = true, prevT = performance.now();
+    let auto = params.has("autoplayOn"), prevT = performance.now();
     const DUR = 70000, IDLE = 5000, GATE_P = 0.257, HUB_P = 0.700;
-    const touch = () => { lastUser = performance.now(); };
-    addEventListener("wheel", touch, { passive: true });
-    addEventListener("touchmove", touch, { passive: true });
-    addEventListener("keydown", e => {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) touch();
-    });
     const apBtn = document.createElement("button");
     const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="6" height="18" rx="1.5" fill="currentColor"/><rect x="14" y="3" width="6" height="18" rx="1.5" fill="currentColor"/></svg>';
     const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20.5 12 6 20.5Z" fill="currentColor"/></svg>';
@@ -483,10 +527,20 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     syncPlaybackButton();
     apBtn.addEventListener("click", () => {
       auto = !auto;
-      lastUser = performance.now();
+      lastUser = auto ? 0 : performance.now();   // ▶는 즉시 진행, ⏸는 조작 기록
       syncPlaybackButton();
     });
     siteActions.prepend(apBtn);
+    // 수동 조작 = 자동재생 정지: 화면이 이용자를 끌고 가지 않는다
+    const touch = () => {
+      lastUser = performance.now();
+      if (auto) { auto = false; syncPlaybackButton(); }
+    };
+    addEventListener("wheel", touch, { passive: true });
+    addEventListener("touchmove", touch, { passive: true });
+    addEventListener("keydown", e => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) touch();
+    });
     requestAnimationFrame(function tick(now) {
       requestAnimationFrame(tick);
       const dt = Math.min(60, now - prevT); prevT = now;
@@ -526,6 +580,8 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   const openDlg = id => {
     const dialog = document.getElementById(id);
     if (!dialog || dialog.open) return;
+    const head = dialog.querySelector("img[data-src]");
+    if (head && !head._q) { head._q = 1; head.src = head.dataset.src; if (head.decode) head.decode().catch(() => {}); }
     lastUser = performance.now();
     dialog.scrollTop = 0;
     dialog.showModal();
@@ -595,6 +651,7 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     hubWorld.style.removeProperty("transform");
     coverTitle.style.removeProperty("opacity");
     coverTitle.style.removeProperty("transform");
+    armIO();
     currentScene?.el.scrollIntoView({ behavior: "instant" });
   }
 
@@ -605,7 +662,12 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
   });
   motionPreference.addEventListener("change", refreshLayout);
 
-  // boot loader: Beat-0(s1-scene) 로드 게이트, 이후 오프스크린 warm-decode
+  // boot loader: Beat-0(s1-scene)만 게이트 — 이후 이미지는 위 점진 준비가 담당
+  // (이미지 점등: img load 위임 캡처는 크로미움에서 못 잡는다 — 개별 리스너 + 이미 로드분 소급)
+  for (const im of document.querySelectorAll("#stage .plane>img")) {
+    if (im.complete && im.naturalWidth > 0) im.classList.add("onlined");
+    else im.addEventListener("load", () => im.classList.add("onlined"), { once: true });
+  }
   const boot = document.querySelector("#s1 .plane img");
   let loaderHidden = false;
   function hideLoader() {
@@ -614,10 +676,6 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
     loader.style.opacity = "0";
     loader.style.pointerEvents = "none";
     setTimeout(() => { loader.style.display = "none"; }, 850);
-    if (!cinematic) return;
-    document.querySelectorAll("#stage img").forEach(im => {
-      if (im !== boot && im.decode) im.decode().catch(() => {});
-    });
   }
   if (boot.complete && boot.naturalWidth > 0) hideLoader();
   else {
@@ -628,15 +686,24 @@ dialog button.close{margin-top:1.2rem;background:var(--hanji);color:var(--ink);
 
   // QA hooks: ?p=0..1, ?screenshot=1, ?reducedMotion=1
   if (cinematic && params.has("p")) {
+    document.querySelectorAll("#stage img[data-src]").forEach(im => { im._q = 1; im.src = im.dataset.src; });
+    ensureDoors();
     scrollToP(clamp(parseFloat(params.get("p")) || 0, 0, 1), true);
   }
   if (params.has("screenshot")) {
     loader.style.display = "none"; loaderHidden = true;
     render();
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() =>
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+    const imgs = Array.from(document.images);
+    const ready = () => imgs.every(im => im.complete && im.naturalWidth > 0);
+    const t0 = performance.now();
+    const finish = () => (document.fonts ? document.fonts.ready : Promise.resolve())
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
         document.body.id = "screenshot-ready";
       })));
+    (function waitReady() {
+      if (ready() || performance.now() - t0 > 12000) { finish(); return; }
+      setTimeout(waitReady, 150);
+    })();
   } else {
     render();
   }

@@ -44,7 +44,7 @@ button, a { -webkit-tap-highlight-color: rgba(224, 164, 92, .24); }
   font: 500 .875rem/1.35 "Noto Sans KR", system-ui, sans-serif;
   padding: .5rem .75rem;
 }
-#gateCta, #hubCta, #btnHome {
+#gateCta, #hubCta, #btnHome, #coverCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -52,6 +52,7 @@ button, a { -webkit-tap-highlight-color: rgba(224, 164, 92, .24); }
   text-align: center;
   text-decoration: none;
 }
+body:not(.story-mode) #coverCta { margin-top: 1.3rem; }
 #gateCta, #hubCta { visibility: hidden; }
 #gateCta.lit, #hubCta.lit { visibility: visible; }
 .ending-actions {
@@ -72,7 +73,6 @@ button, a { -webkit-tap-highlight-color: rgba(224, 164, 92, .24); }
 #coverTitle .sub { max-width: min(100% - 2rem, 36rem); }
 
 .story-mode #chrome { position: fixed; background: rgba(20, 32, 28, .95); }
-.story-mode #roomJump { display: none; }
 .story-mode .scene-art { position: absolute; inset: 0; }
 .story-mode #scroller { height: 620svh; }
 .story-mode #hubWorld > img { object-position: 50% 100%; }
@@ -228,12 +228,12 @@ html:has(dialog[open]) { overflow: hidden; }
   mask-composite: intersect;
 }
 .story-mode #s5 {
-  --tray-inset: -5.5%;
+  --tray-inset: -9%;
   --lantern-inset: -9.5%;
 }
 @media (max-aspect-ratio: 7/5) {
   .story-mode #s5 {
-    --tray-inset: -9%;
+    --tray-inset: -12%;
     --lantern-inset: -13%;
   }
 }
